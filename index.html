@@ -42,27 +42,33 @@
     <!-- Navbar Starts -->
 <nav id="navbar-top" class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
   <div class="container-fluid px-5">
-    <a class="navbar-brand fw-bold fs-2" href="#" style="color: #3f396d">Portfolio</a>
+    <a class="navbar-brand fw-bold fs-2" href="#home" style="color: #3f396d">Portfolio</a>
 
     <!-- Mobile Menu Button -->
     <button class="nav-menu d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
       <i class="bi bi-menu-button-fill"></i>
     </button>
 
-    <!-- Navbar Links -->
+    <!-- Navbar Links (reordered) -->
     <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
       <ul class="navbar-nav gap-4" style="font-size: 1.1rem">
         <li class="nav-item">
-          <a class="nav-link" aria-current="page" href="#">Home</a>
+          <a class="nav-link" aria-current="page" href="#home">Home</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="#service">Service</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#skills">Skills</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="#Certifications">Certifications</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#projects">Projects</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#academics">Academics</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="#testimonial">Testimonials</a>
@@ -86,22 +92,13 @@
   }
 </style>
 
-    <!DOCTYPE html>
-    <html lang="en">
-    <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Chintan Kharmare - Home</title>
-      <link rel="stylesheet" href="styles.css"> <!-- Link to your CSS file -->
-    </head>
-    <body>
 <!-- Home Section Starts -->
 <section class="home vh-100 d-flex align-items-center" id="home">
   <div class="container">
     <div class="row align-items-center w-100 h-100">
       
       <!-- Text Section -->
-      <div class="col-12 col-md-6 text-center text-md-start fade-in-fast">
+      <div class="col-12 col-md-6 text-center text-md-start fade-in-fast" data-aos="fade-up">
         <h2 style="color: #3f396d">
           Hello! I Am <br /><span class="c-orange">Chintan Kharmare</span>
         </h2>
@@ -113,7 +110,7 @@
       </div>
 
       <!-- Image Section -->
-      <div class="col-12 col-md-6 d-flex justify-content-end">
+      <div class="col-12 col-md-6 d-flex justify-content-end" data-aos="fade-left">
         <img src="images/banner-01.png" class="img-fluid custom-image" alt="Profile Banner" />
       </div>
 
@@ -157,32 +154,18 @@
     position: relative;
     top: -30px;
     right: -30px;
+    animation: floatimg 4s ease-in-out infinite !important;
   }
 
-  /* Larger Screens */
-  @media (min-width: 1200px) {
-    .custom-image {
-      max-width: 600px;
-      top: -50px;
-      right: -50px;
+  @keyframes floatimg {
+    0%{
+      transform: translateX(0);
     }
-  }
-
-  /* Medium Screens */
-  @media (max-width: 992px) {
-    .custom-image {
-      max-width: 450px;
-      top: -20px;
-      right: -20px;
+    50%{
+      transform: translateX(-24px);
     }
-  }
-
-  /* Small Screens */
-  @media (max-width: 768px) {
-    .custom-image {
-      max-width: 350px;
-      top: 0;
-      right: 0;
+    100%{
+      transform: translateX(0);
     }
   }
 
@@ -192,183 +175,173 @@
   }
 </style>
 
+<!-- expertise section starts -->
+<section class="expertise mt-5" id="service">
+  <div class="heading text-center">
+    <small>My Expertise</small>
+    <h3>Providing a Wide Range of <br /> Digital Services</h3>
+  </div>
 
-
-
-    <!-- expertise section starts -->
-    <section class="expertise mt-5" id="service">
-      <div class="heading text-center">
-        <small>My Expertise</small>
-        <h3>Providing a Wide Range of <br /> Digital Services</h3>
+  <div class="row justify-content-center mt-5">
+    <!-- Web Design -->
+    <div class="col-md-4 col-10 mb-4" data-aos="fade-up">
+      <div class="service-card text-center p-4">
+        <div class="img mb-3">
+          <img src="images/service-icon1.png" class="w-25 img-fluid" alt="Web Design">
+        </div>
+        <h4 onclick="toggleText('webDesign')" style="cursor: pointer;">Web Design</h4>
+        <p class="text-muted" id="shortText-webDesign">
+          A well-designed website is more than just an online presence—it’s an experience.  
+        </p>
+        <p class="text-muted" id="fullText-webDesign" style="display: none;">
+          🔹 **Responsive & Mobile-Friendly** – Ensuring seamless experiences across all devices.  
+          🔹 **Modern UI/UX Design** – Creating visually appealing and easy-to-use interfaces.  
+          🔹 **Optimized Performance & SEO** – Fast-loading and search-engine-friendly websites.  
+          Whether you need a personal site or a business platform, I can bring your vision to life! 🚀  
+          <br><br>
+          <a href="#" class="link" onclick="toggleText('webDesign')">Read Less</a>
+        </p>
+        <a href="#" class="link" id="readMoreBtn-webDesign" onclick="toggleText('webDesign')">Read More</a>
       </div>
-    
-      <div class="row justify-content-center mt-5">
-        <!-- Web Design -->
-        <div class="col-md-4 col-10 mb-4" data-aos="fade-up">
-          <div class="service-card text-center p-4">
-            <div class="img mb-3">
-              <img src="images/service-icon1.png" class="w-25 img-fluid" alt="Web Design">
-            </div>
-            <h4 onclick="toggleText('webDesign')" style="cursor: pointer;">Web Design</h4>
-            <p class="text-muted" id="shortText-webDesign">
-              A well-designed website is more than just an online presence—it’s an experience.  
-            </p>
-            <p class="text-muted" id="fullText-webDesign" style="display: none;">
-              🔹 **Responsive & Mobile-Friendly** – Ensuring seamless experiences across all devices.  
-              🔹 **Modern UI/UX Design** – Creating visually appealing and easy-to-use interfaces.  
-              🔹 **Optimized Performance & SEO** – Fast-loading and search-engine-friendly websites.  
-              Whether you need a personal site or a business platform, I can bring your vision to life! 🚀  
-              <br><br>
-              <a href="#" class="link" onclick="toggleText('webDesign')">Read Less</a>
-            </p>
-            <a href="#" class="link" id="readMoreBtn-webDesign" onclick="toggleText('webDesign')">Read More</a>
-          </div>
-        </div>
-    
-        <!-- Web Development -->
-        <div class="col-md-4 col-10 mb-4" data-aos="fade-up">
-          <div class="service-card text-center p-4">
-            <div class="img mb-3">
-              <img src="images/service-icon2.png" class="w-25 img-fluid" alt="Web Development">
-            </div>
-            <h4 onclick="toggleText('webDev')" style="cursor: pointer;">Web Development</h4>
-            <p class="text-muted" id="shortText-webDev">
-              Building high-performance, dynamic, and scalable websites with modern technologies.
-            </p>
-            <p class="text-muted" id="fullText-webDev" style="display: none;">
-              🔹 **Full-Stack Development** – Expertise in front-end and back-end development.  
-              🔹 **Interactive & Responsive UI** – Delivering smooth user experiences.  
-              🔹 **Security & Performance Optimization** – Creating fast, safe, and scalable solutions.  
-              Whether it's a startup site or a full-fledged application, let's create something impactful!  
-              <br><br>
-              <a href="#" class="link" onclick="toggleText('webDev')">Read Less</a>
-            </p>
-            <a href="#" class="link" id="readMoreBtn-webDev" onclick="toggleText('webDev')">Read More</a>
-          </div>
-        </div>
-    
-        <!-- AI & Machine Learning -->
-        <div class="col-md-4 col-10 mb-4" data-aos="fade-up">
-          <div class="service-card text-center p-4">
-            <div class="img mb-3">
-              <img src="images/service-icon3.png" class="w-25 img-fluid" alt="AI & ML">
-            </div>
-            <h4 onclick="toggleText('aiml')" style="cursor: pointer;">Artificial Intelligence & Machine Learning</h4>
-            <p class="text-muted" id="shortText-aiml">
-              Leveraging AI & ML to create intelligent, data-driven solutions.
-            </p>
-            <p class="text-muted" id="fullText-aiml" style="display: none;">
-              🔹 **Machine Learning Models** – Developing predictive and automation systems.  
-              🔹 **Data Analysis & Insights** – Extracting meaningful trends from big data.  
-              🔹 **AI-Powered Applications** – Implementing intelligent solutions for real-world problems.  
-              AI is shaping the future, and I’m excited to be part of it. Let's innovate together!  
-              <br><br>
-              <a href="#" class="link" onclick="toggleText('aiml')">Read Less</a>
-            </p>
-            <a href="#" class="link" id="readMoreBtn-aiml" onclick="toggleText('aiml')">Read More</a>
-          </div>
-        </div>
-      </div>
-    </section>
-    
-    <script>
-      function toggleText(section) {
-        var shortText = document.getElementById("shortText-" + section);
-        var fullText = document.getElementById("fullText-" + section);
-        var readMoreBtn = document.getElementById("readMoreBtn-" + section);
-    
-        if (fullText.style.display === "none") {
-          fullText.style.display = "block";
-          readMoreBtn.style.display = "none";
-        } else {
-          fullText.style.display = "none";
-          readMoreBtn.style.display = "inline";
-        }
-      }
-      
-    </script>
-    
-              
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- expertise section ends here -->
+    </div>
 
-    <!-- skill section starts -->
-    <section class="skill mt-5 py-5" id="about">
+    <!-- Web Development -->
+    <div class="col-md-4 col-10 mb-4" data-aos="fade-up">
+      <div class="service-card text-center p-4">
+        <div class="img mb-3">
+          <img src="images/service-icon2.png" class="w-25 img-fluid" alt="Web Development">
+        </div>
+        <h4 onclick="toggleText('webDev')" style="cursor: pointer;">Web Development</h4>
+        <p class="text-muted" id="shortText-webDev">
+          Building high-performance, dynamic, and scalable websites with modern technologies.
+        </p>
+        <p class="text-muted" id="fullText-webDev" style="display: none;">
+          🔹 **Full-Stack Development** – Expertise in front-end and back-end development.  
+          🔹 **Interactive & Responsive UI** – Delivering smooth user experiences.  
+          🔹 **Security & Performance Optimization** – Creating fast, safe, and scalable solutions.  
+          Whether it's a startup site or a full-fledged application, let's create something impactful!  
+          <br><br>
+          <a href="#" class="link" onclick="toggleText('webDev')">Read Less</a>
+        </p>
+        <a href="#" class="link" id="readMoreBtn-webDev" onclick="toggleText('webDev')">Read More</a>
+      </div>
+    </div>
+
+    <!-- AI & Machine Learning -->
+    <div class="col-md-4 col-10 mb-4" data-aos="fade-up">
+      <div class="service-card text-center p-4">
+        <div class="img mb-3">
+          <img src="images/service-icon3.png" class="w-25 img-fluid" alt="AI & ML">
+        </div>
+        <h4 onclick="toggleText('aiml')" style="cursor: pointer;">Artificial Intelligence & Machine Learning</h4>
+        <p class="text-muted" id="shortText-aiml">
+          Leveraging AI & ML to create intelligent, data-driven solutions.
+        </p>
+        <p class="text-muted" id="fullText-aiml" style="display: none;">
+          🔹 **Machine Learning Models** – Developing predictive and automation systems.  
+          🔹 **Data Analysis & Insights** – Extracting meaningful trends from big data.  
+          🔹 **AI-Powered Applications** – Implementing intelligent solutions for real-world problems.  
+          AI is shaping the future, and I’m excited to be part of it. Let's innovate together!  
+          <br><br>
+          <a href="#" class="link" onclick="toggleText('aiml')">Read Less</a>
+        </p>
+        <a href="#" class="link" id="readMoreBtn-aiml" onclick="toggleText('aiml')">Read More</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- expertise section ends here -->
+
+<script>
+  function toggleText(section) {
+    var shortText = document.getElementById("shortText-" + section);
+    var fullText = document.getElementById("fullText-" + section);
+    var readMoreBtn = document.getElementById("readMoreBtn-" + section);
+
+    if (fullText.style.display === "none") {
+      fullText.style.display = "block";
+      readMoreBtn.style.display = "none";
+    } else {
+      fullText.style.display = "none";
+      readMoreBtn.style.display = "inline";
+    }
+  }
+  
+</script>
+
+<!-- skill section starts (renamed from about) -->
+<section class="skill mt-5 py-5" id="skills">
+  <div class="row justify-content-evenly">
+    <div class="col-10 col-md-5 skill-with-progress" data-aos="slide-right">
       <div class="row justify-content-evenly">
-        <div class="col-10 col-md-5 skill-with-progress" data-aos="slide-right">
-          <div class="row justify-content-evenly">
-            <div class="col-10 col-md-6">
-              <div class="progress-card ms-3 ms-md-0">
-                <div class="circular-progress html-css">
-                  <span class="progress-value html-progress">0%</span>
-                </div>
-                <br />
-                <span class="text">C++</span>
-              </div>
+        <div class="col-10 col-md-6">
+          <div class="progress-card ms-3 ms-md-0">
+            <div class="circular-progress html-css">
+              <span class="progress-value html-progress">0%</span>
             </div>
-            <div class="col-10 col-md-6 mt-4 mt-md-0">
-              <div class="progress-card ms-3 ms-md-0">
-                <div class="circular-progress javascript">
-                  <span class="progress-value javascript-progress">0%</span>
-                </div>
-                <br />
-                <span class="text">HTML & CSS</span>
-              </div>
-            </div>
-          </div>
-          <div class="row justify-content-evenly mt-4">
-            <div class="col-10 col-md-6">
-              <div class="progress-card ms-3 ms-md-0">
-                <div class="circular-progress php">
-                  <span class="progress-value php-progress">0%</span>
-                </div>
-                <br />
-                <span class="text">Java</span>
-              </div>
-            </div>
-            <div class="col-10 col-md-6 mt-4 mt-md-0">
-              <div class="progress-card ms-3  ms-md-0">
-                <div class="circular-progress reactjs">
-                  <span class="progress-value reactjs-progress">0%</span>
-                </div>
-                <br>
-                <span class="text">Python</span>
-              </div>
-            </div>
+            <br />
+            <span class="text">C++</span>
           </div>
         </div>
-        <div class="col-10 col-md-5 skill-detail" data-aos="slide-left">
-          <div class="heading mt-5 mt-md-3">
-            <small>My Skills</small>
-            <h3>Beautiful & Unique Digital Experiences</h3>
-            <p class="text-muted">
-              I strive to create seamless and engaging digital solutions, ensuring exceptional performance and user satisfaction.
-              With a passion for innovation and problem-solving, I bring creativity and precision to every project,
-              delivering high-quality results that stand out.
-            </p>
-            <p class="text-muted">
-              Driven by curiosity and dedication, I continuously explore new technologies to build impactful and efficient solutions.
-            </p>
-            <button class="c-btn h-btn mt-3 py-3 px-5 rounded-pill">
-              <!-- here download attribute is used for adding download functionality to button  -->
-              <a
-                href="Entry Level Web Developer Resume.pdf"
-                download="Sample Resume"
-                style="text-decoration: none;color: #fff;"
-                >Download Resume</a
-              >
-            </button>
+        <div class="col-10 col-md-6 mt-4 mt-md-0">
+          <div class="progress-card ms-3 ms-md-0">
+            <div class="circular-progress javascript">
+              <span class="progress-value javascript-progress">0%</span>
+            </div>
+            <br />
+            <span class="text">HTML & CSS</span>
           </div>
         </div>
       </div>
-    </section>
-    <!-- skill section end here -->
+      <div class="row justify-content-evenly mt-4">
+        <div class="col-10 col-md-6">
+          <div class="progress-card ms-3 ms-md-0">
+            <div class="circular-progress php">
+              <span class="progress-value php-progress">0%</span>
+            </div>
+            <br />
+            <span class="text">Java</span>
+          </div>
+        </div>
+        <div class="col-10 col-md-6 mt-4 mt-md-0">
+          <div class="progress-card ms-3  ms-md-0">
+            <div class="circular-progress reactjs">
+              <span class="progress-value reactjs-progress">0%</span>
+            </div>
+            <br>
+            <span class="text">Python</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-10 col-md-5 skill-detail" data-aos="slide-left">
+      <div class="heading mt-5 mt-md-3">
+        <small>My Skills</small>
+        <h3>Beautiful & Unique Digital Experiences</h3>
+        <p class="text-muted">
+          I strive to create seamless and engaging digital solutions, ensuring exceptional performance and user satisfaction.
+          With a passion for innovation and problem-solving, I bring creativity and precision to every project,
+          delivering high-quality results that stand out.
+        </p>
+        <p class="text-muted">
+          Driven by curiosity and dedication, I continuously explore new technologies to build impactful and efficient solutions.
+        </p>
+        <button class="c-btn h-btn mt-3 py-3 px-5 rounded-pill">
+          <!-- here download attribute is used for adding download functionality to button  -->
+          <a
+            href="Entry Level Web Developer Resume.pdf"
+            download="Sample Resume"
+            style="text-decoration: none;color: #fff;"
+            >Download Resume</a
+          >
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- skill section end here -->
 
-   <!-- Certifications Section Starts Here -->
+<!-- Certifications Section (moved to after Skills) -->
 <section class="Certifications mt-5" id="Certifications">
   <div class="heading text-center pt-5">
     <small>My Achievements</small>
@@ -466,34 +439,111 @@
 </section>
 <!-- Certifications Section Ends Here -->
 
-<!-- JavaScript to Open PDF in New Tab (View-Only) -->
-<script>
-  function openPDF(event, pdfURL) {
-    event.preventDefault(); // Prevent default link behavior
-    window.open(pdfURL, "_blank", "noopener,noreferrer");
-  }
-</script>
+<!-- Projects Section -->
+<section class="projects mt-5" id="projects">
+  <div class="heading text-center pt-5">
+    <small>My Work</small>
+    <h3>Projects</h3>
+  </div>
 
-<!-- Styles for Certification Cards -->
-<style>
-  .card {
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  }
+  <div class="container mt-4">
+    <div class="row justify-content-center">
+      <div class="col-md-5 mb-4" data-aos="fade-up">
+        <div class="card text-center p-4">
+          <h5>Natural Language Processor</h5>
+          <p class="text-muted">Java Swing + JDBC project that detects sentiment in multiple languages (English, Marathi, Hindi, German).</p>
+          <a href="#" class="link" data-bs-toggle="modal" data-bs-target="#proj1">View Details</a>
+        </div>
+      </div>
 
-  .link {
-    text-decoration: none;
-    color: #007bff;
-    font-weight: bold;
-  }
+      <div class="col-md-5 mb-4" data-aos="fade-up">
+        <div class="card text-center p-4">
+          <h5>Blink To Scroll</h5>
+          <p class="text-muted">OpenCV-based blink detection for hands-free scrolling and accessibility features.</p>
+          <a href="#" class="link" data-bs-toggle="modal" data-bs-target="#proj2">View Details</a>
+        </div>
+      </div>
 
-  .link:hover {
-    text-decoration: underline;
-  }
-</style>
+      <div class="col-md-5 mb-4" data-aos="fade-up">
+        <div class="card text-center p-4">
+          <h5>Farm Ease: GSM enabled Motor Control System</h5>
+          <p class="text-muted">GSM + Arduino project to control motors remotely, detect power loss and send SMS notifications.</p>
+          <a href="#" class="link" data-bs-toggle="modal" data-bs-target="#proj3">View Details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
+<!-- Project modals (simple) -->
+<div class="modal fade" id="proj1" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <h5>Natural Language Processor</h5>
+      <p>Java Swing + JDBC based sentiment analysis supporting English, Marathi, Hindi and German. Uses database word-lists and rule-based scoring.</p>
+      <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+  </div>
+</div>
 
-    <!-- Testimonials Section Starts -->
+<div class="modal fade" id="proj2" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <h5>Blink To Scroll</h5>
+      <p>Hands-free scrolling using OpenCV and Android accessibility integrations, with sensitivity controls.</p>
+      <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="proj3" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <h5>Farm Ease: GSM enabled Motor Control System</h5>
+      <p>Arduino + GSM based motor control with a simple web interface and SMS alerts for power events. Implemented with VS Code.</p>
+      <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Academics Section -->
+<section class="academics mt-5 py-5" id="academics">
+  <div class="heading text-center pt-5">
+    <small>Education</small>
+    <h3>Academics</h3>
+  </div>
+
+  <div class="container mt-4">
+    <div class="row justify-content-center">
+
+      <div class="col-md-5 mb-4" data-aos="fade-up">
+        <div class="card text-center p-4">
+          <h5>10th - Dnyandeep Vidhyalaya Shive</h5>
+          <p class="text-muted">Class awarded: <strong>First Class</strong></p>
+        </div>
+      </div>
+
+      <div class="col-md-5 mb-4" data-aos="fade-up">
+        <div class="card text-center p-4">
+          <h5>12th - Hutatma Rajguru Mahavidyalaya, Rajgurunagar</h5>
+          <p class="text-muted">Class awarded: <strong>Second Class</strong></p>
+        </div>
+      </div>
+
+      <div class="col-md-8 mb-4" data-aos="fade-up">
+        <div class="card text-center p-4">
+          <h5>B.Tech - Pimpri Chinchwad University</h5>
+          <p class="text-muted mb-1">1st Year CGPA: <strong>7.83</strong></p>
+          <p class="text-muted mb-1">2nd Year CGPA: <strong>8.54</strong></p>
+          <p class="text-muted">Currently enrolled in <strong>3rd Year</strong></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
 <section class="testimonial mt-5 pt-5" id="testimonial">
   <div class="row justify-content-evenly">
     
@@ -612,7 +662,7 @@
 </section>
 <!-- Testimonials Section Ends -->
 
-    <!-- Blog Section Starts -->
+<!-- Blog Section -->
 <section class="blog mt-5 pb-5" id="blog">
   <div class="heading text-center pt-5">
     <small>Latest Articles</small>
@@ -667,36 +717,7 @@
 </section>
 <!-- Blog Section Ends -->
 
-<!-- Styles for Blog Section -->
-<style>
-  .card {
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  }
-
-  .card-title a {
-    text-decoration: none;
-    color: #333;
-    font-weight: bold;
-  }
-
-  .card-title a:hover {
-    color: #007bff;
-  }
-
-  .read-more-btn {
-    text-decoration: none;
-    color: #007bff;
-    font-weight: bold;
-  }
-
-  .read-more-btn:hover {
-    text-decoration: underline;
-  }
-</style>
-
-
-    <!-- Contact Section Starts -->
+<!-- Contact Section (kept after Blog) -->
 <section class="contact py-5" id="contact">
   <div class="heading text-center">
     <small>Get in Touch</small>
@@ -787,36 +808,15 @@
 </section>
 <!-- Contact Section Ends -->
 
-<!-- Styles for Contact Section -->
-<style>
-  .contact-details p {
-    margin: 0;
-  }
-
-  .contact-details a {
-    text-decoration: none;
-    color: #007bff;
-    font-weight: bold;
-  }
-
-  .contact-details a:hover {
-    text-decoration: underline;
-  }
-
-  .bi {
-    font-size: 1.3rem;
-  }
-</style>
-
-
-      <!-- now we will make back to top button when user click on it it will be redirected to top page  -->
-    <button
-      type="button"
-      class="btn btn-floating btn-lg rounded-pill"
-      id="btn-back-to-top"
-    >
-      <i class="bi bi-arrow-up"></i>
-    </button>
+<!-- Back to top button -->
+<button
+  type="button"
+  class="btn btn-floating btn-lg rounded-pill"
+  id="btn-back-to-top"
+  aria-label="Back to top"
+>
+  <i class="bi bi-arrow-up"></i>
+</button>
 
 <!-- Footer Section Starts -->
 <footer class="text-center text-muted py-4">
@@ -825,11 +825,15 @@
   <div class="link-group mt-5" data-aos="fade-up">
     <a href="#home">Home</a>
     <div class="vr"></div>
-    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
     <div class="vr"></div>
     <a href="#service">Service</a>
     <div class="vr"></div>
     <a href="#Certifications">Certifications</a>
+    <div class="vr"></div>
+    <a href="#projects">Projects</a>
+    <div class="vr"></div>
+    <a href="#academics">Academics</a>
     <div class="vr"></div>
     <a href="#blog">Blog</a>
     <div class="vr"></div>
@@ -894,31 +898,33 @@
   }
 </style>
 
-
-      <!-- bootstrap javascript cdn link  -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
-      crossorigin="anonymous"
-    ></script>
-
-    <!-- AOS library javascript link  -->
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-    <script>
-      // initializing AOS library
-      AOS.init({
-        duration: 1000,
-        offset: 50,
-      });
-    </script>
-    <!-- custom js file linking -->
-    <script src="js/script.js?v=2"></script>
-   
-    <!-- AOS Animation Library -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<!-- JavaScript to Open PDF in New Tab (View-Only) -->
 <script>
-  AOS.init();
+  function openPDF(event, pdfURL) {
+    event.preventDefault(); // Prevent default link behavior
+    window.open(pdfURL, "_blank", "noopener,noreferrer");
+  }
 </script>
-  </body>
+
+<!-- bootstrap javascript cdn link  -->
+<script
+  src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+  integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+  crossorigin="anonymous"
+></script>
+
+<!-- AOS library javascript link  -->
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+  // initializing AOS library
+  AOS.init({
+    duration: 1000,
+    offset: 50,
+  });
+</script>
+
+<!-- custom js file linking -->
+<script src="js/script.js?v=3"></script>
+
+</body>
 </html>
-//

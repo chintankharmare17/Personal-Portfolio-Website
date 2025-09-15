@@ -1,3 +1,7 @@
+// =========================
+// Progress circular bars (kept from original, unchanged logic)
+// =========================
+
 // htmlcss progress circular bar 
 let htmlProgress = document.querySelector(".html-css"),
   htmlValue = document.querySelector(".html-progress");
@@ -9,8 +13,8 @@ let htmlStartValue = 0,
 let progresshtml = setInterval(() => {
   htmlStartValue++;
 
-  htmlValue.textContent = `${htmlStartValue}%`;
-  htmlProgress.style.background = `conic-gradient(#fca61f ${
+  if(htmlValue) htmlValue.textContent = `${htmlStartValue}%`;
+  if(htmlProgress) htmlProgress.style.background = `conic-gradient(#fca61f ${
     htmlStartValue * 3.6
   }deg, #ededed 0deg)`;
 
@@ -30,8 +34,8 @@ let javascriptStartValue = 0,
 let progressjs = setInterval(() => {
   javascriptStartValue++;
 
-  javascriptValue.textContent = `${javascriptStartValue}%`;
-  javascriptProgress.style.background = `conic-gradient(#7d2ae8 ${
+  if(javascriptValue) javascriptValue.textContent = `${javascriptStartValue}%`;
+  if(javascriptProgress) javascriptProgress.style.background = `conic-gradient(#7d2ae8 ${
     javascriptStartValue * 3.6
   }deg, #ededed 0deg)`;
 
@@ -51,8 +55,8 @@ let phpStartValue = 0,
 let progressphp = setInterval(() => {
   phpStartValue++;
 
-  phpValue.textContent = `${phpStartValue}%`;
-  phpProgress.style.background = `conic-gradient(#20c997 ${
+  if(phpValue) phpValue.textContent = `${phpStartValue}%`;
+  if(phpProgress) phpProgress.style.background = `conic-gradient(#20c997 ${
     phpStartValue * 3.6
   }deg, #ededed 0deg)`;
 
@@ -72,8 +76,8 @@ let reactStartValue = 0,
 let progressreact = setInterval(() => {
   reactStartValue++;
 
-  reactValue.textContent = `${reactStartValue}%`;
-  reactProgress.style.background = `conic-gradient(#3f396d ${
+  if(reactValue) reactValue.textContent = `${reactStartValue}%`;
+  if(reactProgress) reactProgress.style.background = `conic-gradient(#3f396d ${
     reactStartValue * 3.6
   }deg, #ededed 0deg)`;
 
@@ -139,6 +143,48 @@ function scrollFunction() {
 }
 // When the user clicks on the button, scroll to the top of the document
 mybutton.addEventListener("click",function(){
-  document.body.scrollTop = 0;
-  document.documentElement.scrollTop = 0;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 });
+
+
+// ---------- NEW: Smooth scroll for internal anchors (non-intrusive) ----------
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const href = this.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector(href);
+    if (!target) return;
+    e.preventDefault();
+    const offset = 70; // approximate navbar height
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: 'smooth' });
+
+    // close bootstrap navbar on mobile if open
+    const navCollapse = document.querySelector('.navbar-collapse');
+    if (navCollapse && navCollapse.classList.contains('show')) {
+      new bootstrap.Collapse(navCollapse).hide();
+    }
+  });
+});
+
+
+// ---------- NEW: Testimonials carousel autoplay + pause on hover ----------
+(function(){
+  const carouselEl = document.getElementById('carouselExampleControls');
+  try {
+    if (carouselEl) {
+      const carousel = new bootstrap.Carousel(carouselEl, {
+        interval: 4500,
+        ride: false,
+        pause: false,
+        wrap: true
+      });
+      carousel.cycle();
+      carouselEl.addEventListener('mouseenter', () => carousel.pause());
+      carouselEl.addEventListener('mouseleave', () => carousel.cycle());
+    }
+  } catch (e) {
+    // ignore if bootstrap Carousel not available
+    console.warn('carousel init error', e);
+  }
+})();

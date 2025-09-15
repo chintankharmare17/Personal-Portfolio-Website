@@ -2,9 +2,9 @@
 body{
     font-family: 'Josefin Sans', sans-serif;
     font-weight: 400;
-
+    background: linear-gradient(180deg,#fbfbff 0%, #f5f7ff 100%);
+    color: #222;
 }
-
 
 /* styling menu icon */
 .nav-menu{
@@ -38,12 +38,29 @@ body{
     width: 100%; 
     left: 0; 
   }
-  /* styling contact btn  */
+/* styling contact btn  */
 .c-btn{
     border: none;
     background: #fca61f;
     color: #fff;
     font-size: 1.2rem;
+    font-weight:700;
+    transition: all .28s ease;
+}
+.c-btn:hover{ transform: translateY(-4px); }
+
+/* styling Home hero badge */
+.badge-floating{
+  position:absolute;
+  left:10px;
+  bottom:10px;
+  background: linear-gradient(90deg,#fca61f,#6f34fe);
+  color:#fff;
+  padding:.35rem .7rem;
+  border-radius:999px;
+  font-weight:700;
+  font-size:.85rem;
+  box-shadow:0 10px 30px rgba(111,52,254,0.08);
 }
 /* styling home section starts */
 .home{
@@ -67,8 +84,8 @@ body{
 .h-btn:hover{
     background: #6f34fe;
     color: #fff;
-    transform: translateY(-20px);
-    transition-duration: 1s;
+    transform: translateY(-6px);
+    transition-duration: 0.4s;
 }
 .link{
     text-decoration: none;
@@ -153,7 +170,7 @@ body{
     border-radius: 10%;
 }
 .progress-card:hover{
-    transform: scale(1.1,1.1);
+    transform: scale(1.05,1.05);
     transition-duration: 0.6s;
 }
 .circular-progress{
@@ -227,6 +244,16 @@ body{
 .post .card{
     border: none;
 }
+
+/* Projects */
+.projects .card { margin: 0 auto; transition: transform .28s ease; }
+.projects .card:hover { transform: translateY(-8px); }
+.projects h5 { color:#3f396d; font-weight:700; }
+.projects .link { color: #6f34fe; }
+
+/* Academics */
+.academics .card { border-radius: 12px; box-shadow: 0 8px 30px rgba(47,44,77,0.06); }
+.academics h5 { font-weight:700; color:#333; }
 
 /* testimonial section starts */
 .testimonial img:hover{
@@ -386,4 +413,12 @@ footer .link-group a:hover{
     background-color: #fca61f;
     color: #fff;
     animation: pulse 3s infinite;
+    z-index: 999;
+}
+
+/* small responsive tweaks */
+@media (max-width: 768px) {
+  .progress-card { padding: 18% 8% 8% 10%; }
+  .contact-form .form-control { width: 100%; }
+  .contact-details p { font-size: 1rem; }
 }
